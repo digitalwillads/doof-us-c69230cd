@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doof-US!</title>
+<meta name="description" content="Doof-US!. Merry Christmas from Will. Tap to listen.">
+<meta property="og:title" content="Yana, I made you a Christmas song">
+<meta property="og:description" content="Doof-US!. Merry Christmas from Will. Tap to listen.">
+<meta property="og:image" content="https://digitalwillads.github.io/doof-us-c69230cd/cover.jpg?v=26157210">
+<meta property="og:url" content="https://digitalwillads.github.io/doof-us-c69230cd/">
+<link rel="canonical" href="https://digitalwillads.github.io/doof-us-c69230cd/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120709">
+<link rel="icon" href="cover.jpg?v=26157210">
+<style>
+  :root {
+    --bg: #0d0708;
+    --wine: #3a0f17;
+    --gold: #d9b56b;
+    --gold-soft: rgba(217, 181, 107, .55);
+    --ink: #f3ece2;
+    --dim: rgba(243, 236, 226, .38);
+  }
+  @view-transition { navigation: auto; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  /* One screen, no scrolling: the cover takes whatever height the text and the player leave. */
+  body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, var(--wine), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", system-ui, sans-serif;
+    animation: arrive .7s ease both; /* the tree page fades to black before it opens this page */
+  }
+  @keyframes arrive { from { opacity: 0; } }
+  main {
+    flex: 1; min-height: 0; width: 100%; max-width: 640px; margin: 0 auto;
+    padding: 22px 22px 14px; text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .eyebrow {
+    margin: 0 0 14px;
+    font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-soft);
+  }
+  .art { flex: 1; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; }
+  .cover {
+    display: block; width: min(100cqw, 100cqh, 520px); aspect-ratio: 1;
+    border-radius: 8px; object-fit: cover;
+    border: 1px solid rgba(217, 181, 107, .25);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 120px rgba(160, 40, 50, .18);
+  }
+  h1 {
+    margin: 18px 0 4px;
+    font-size: clamp(26px, 6vw, 42px); font-weight: 300;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+  }
+  .sub { margin: 0; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+
+  footer { margin: 16px 0 0; color: var(--dim); font-size: 13px; line-height: 1.6; }
+  footer p { margin: 0; }
+  footer .note { color: var(--ink); font-size: 15px; }
+  footer a { color: var(--gold-soft); }
+  footer .links a + a::before { content: "\00b7"; display: inline-block; margin: 0 .7em; color: var(--dim); }
+
+  .player {
+    flex: none;
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 14px;
+    background: var(--bg);
+    border-top: 1px solid rgba(217, 181, 107, .18);
+  }
+  .player-inner { width: 100%; max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .play {
+    flex: none; width: 52px; height: 52px; border-radius: 50%;
+    border: 0; background: var(--gold); color: #1a0c0e; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .play svg { width: 22px; height: 22px; }
+  .play .i-pause { display: none; }
+  .playing .play .i-play { display: none; }
+  .playing .play .i-pause { display: block; }
+  .time { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--dim); width: 36px; }
+  .seek { flex: 1; min-width: 0; height: 28px; margin: 0; cursor: pointer; background: transparent; -webkit-appearance: none; appearance: none; --p: 0%; }
+  .seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--gold) var(--p), rgba(243, 236, 226, .2) var(--p)); }
+  .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--gold); border: 0; }
+  .seek::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(243, 236, 226, .2); }
+  .seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--gold); }
+  .seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 0; }
+  @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+  .play:focus-visible, .seek:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+</style>
+</head>
+<body data-page-type="internal"><!-- The present: the page opens on a wrapped gift box. Press and hold it: it shakes harder and harder, light leaks
+     out under the lid, then the ribbon snaps, the lid flies off, the sides fall open, confetti and hearts burst out,
+     the song starts, and the cover rises out of the box and flies into its place on the page.
+     tools/build.py puts this in a person's page when people.json gives them "gift": true. -->
+<style>
+  /* The page under the present waits, hidden, until the cover lands. */
+  body.gift-wait main > :not(.art), body.gift-wait .player { opacity: 0; pointer-events: none; }
+  body.gift-wait main > :not(.art) { transform: translateY(16px); } /* not the player: moved down, it made the page scroll */
+  body.gift-hide-cover .cover { opacity: 0; }
+  body.gift main > :not(.art), body.gift .player { transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+  body.gift main > .eyebrow { transition-delay: .05s; }
+  body.gift main > h1 { transition-delay: .2s; }
+  body.gift main > footer { transition-delay: .35s; }
+  body.gift .player { transition-delay: .5s; }
+
+  #gift {
+    position: fixed; inset: 0; z-index: 20; overflow: hidden;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent; cursor: pointer;
+    background: #120a24; color: #fff;
+  }
+  #gift.opening { pointer-events: none; cursor: default; }
+
+  /* The sky: warm New York sunset on the left, Moscow teal night on the right, a neon line between, like the cover. */
+  #gift .sky {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(70% 55% at 12% 78%, rgba(255, 120, 80, .38), transparent 70%),
+      radial-gradient(60% 45% at 22% 30%, rgba(255, 79, 154, .30), transparent 70%),
+      radial-gradient(60% 55% at 88% 28%, rgba(60, 230, 210, .26), transparent 70%),
+      linear-gradient(90deg, #2b0f3c 0%, #1b0c30 50%, #0a2030 100%);
+  }
+  #gift .sky::before {
+    content: ""; position: absolute; inset: 0; opacity: .7;
+    background-image:
+      radial-gradient(1.3px 1.3px at 24px 34px, #fff 50%, transparent 52%),
+      radial-gradient(1px 1px at 130px 92px, rgba(255, 255, 255, .85) 50%, transparent 52%),
+      radial-gradient(1.6px 1.6px at 196px 18px, rgba(157, 255, 240, .9) 50%, transparent 52%),
+      radial-gradient(1px 1px at 70px 150px, rgba(255, 200, 230, .8) 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 170px 160px, #fff 50%, transparent 52%);
+    background-size: 220px 190px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 70%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 70%);
+    animation: gift-twinkle 3.2s ease-in-out infinite alternate;
+  }
+  #gift .sky::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; opacity: .45;
+    background: linear-gradient(to bottom, transparent, rgba(157, 255, 240, .9) 25%, rgba(255, 120, 200, .9) 75%, transparent);
+    box-shadow: 0 0 14px rgba(120, 255, 230, .8);
+  }
+  @keyframes gift-twinkle { to { opacity: .35; } }
+
+  /* A retro grid floor that slowly rolls toward you. */
+  #gift .grid {
+    position: absolute; left: -60%; right: -60%; top: 62%; height: 70%;
+    transform-origin: 50% 0; transform: perspective(420px) rotateX(74deg);
+    background-image:
+      linear-gradient(rgba(255, 79, 154, .55) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(95, 245, 224, .4) 2px, transparent 2px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
+    animation: gift-roll 2.6s linear infinite;
+  }
+  @keyframes gift-roll { to { background-position: 0 64px, 0 0; } }
+
+  #gift .hello {
+    position: absolute; left: 0; right: 0; top: max(7vh, calc(env(safe-area-inset-top) + 22px)); margin: 0;
+    text-align: center; font-weight: 300; font-size: clamp(34px, 9vw, 60px); letter-spacing: .14em; text-transform: uppercase;
+    color: #ffe9f4; text-shadow: 0 0 18px rgba(255, 79, 154, .8), 0 0 46px rgba(255, 79, 154, .4);
+  }
+  #gift .hello small {
+    display: block; margin-bottom: 10px; font-size: 13px; letter-spacing: .38em;
+    color: rgba(170, 255, 242, .85); text-shadow: 0 0 12px rgba(95, 245, 224, .7);
+  }
+  #gift .hint {
+    position: absolute; left: 0; right: 0; bottom: max(8vh, calc(env(safe-area-inset-bottom) + 26px)); margin: 0;
+    text-align: center; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .85);
+    text-shadow: 0 0 10px rgba(255, 79, 154, .7);
+    animation: gift-breathe 2.2s ease-in-out infinite;
+  }
+  #gift.holding .hint { animation: none; }
+  @keyframes gift-breathe { 50% { opacity: .45; } }
+
+  /* The scene: one point in the middle of the screen; everything else sits around it. Sizes come from the script. */
+  #gift .scene { position: absolute; left: 50%; top: 57%; width: 0; height: 0; perspective: 1100px; }
+  #gift .halo, #gift .glow, #gift .shadow, #gift .ring { position: absolute; pointer-events: none; }
+  #gift .halo {
+    width: calc(var(--s) * 3.4); height: calc(var(--s) * 3.4); left: calc(var(--s) * -1.7); top: calc(var(--s) * -1.8);
+    background: radial-gradient(circle, rgba(255, 79, 154, .30), rgba(95, 245, 224, .10) 45%, transparent 68%);
+  }
+  #gift .glow {
+    width: calc(var(--s) * 2.4); height: calc(var(--s) * 2.4); left: calc(var(--s) * -1.2); top: calc(var(--h) * -.62 - var(--s) * 1.2);
+    background: radial-gradient(circle, rgba(255, 250, 225, 1) 0%, rgba(255, 209, 102, .6) 20%, rgba(255, 79, 154, .28) 42%, transparent 66%);
+    opacity: .18;
+  }
+  #gift .shadow {
+    width: calc(var(--s) * 1.9); height: calc(var(--s) * .55); left: calc(var(--s) * -.95); top: calc(var(--h) * .5 - var(--s) * .2);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent);
+  }
+  #gift .ring {
+    width: min(calc(var(--s) * 2.3), 94vw); aspect-ratio: 250 / 87; left: 0; top: calc(var(--h) * .5 - var(--s) * .38);
+    transform: translateX(-50%);
+    overflow: visible; filter: drop-shadow(0 0 6px rgba(255, 79, 154, .9));
+  }
+  #gift .ring path { fill: none; stroke-width: 3; stroke-linecap: round; }
+  #gift .ring .track { stroke: rgba(255, 255, 255, .13); }
+  #gift .ring .bar { stroke: url(#gift-ring-color); stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+  /* The box: four walls on a floor and a lid on top, in 3D. Each wall hinges at its bottom edge so it can fall open. */
+  #gift .rig { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 0 calc(var(--h) * .5); }
+  #gift .box { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(-32deg); }
+  #gift .wall {
+    position: absolute; width: var(--s); height: var(--h); left: calc(var(--s) / -2); top: calc(var(--h) / -2);
+    transform-origin: 50% 100%; transform-style: preserve-3d;
+    transform: rotateY(var(--ry)) translateZ(calc(var(--s) / 2));
+  }
+  #gift .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  #gift:not(.opening) .in { visibility: hidden; } /* the inside never shows while it is shut; it showed through the lid */
+  #gift .in { transform: rotateY(180deg); background: linear-gradient(to top, #ffc9e3, #fff4fa); box-shadow: inset 0 0 calc(var(--s) * .2) rgba(255, 209, 102, .6); }
+  #gift .paper {
+    background:
+      radial-gradient(circle, rgba(255, 209, 102, .95) 0 1.7px, transparent 2.3px) 0 0 / 26px 26px,
+      radial-gradient(circle, rgba(157, 255, 240, .85) 0 1.7px, transparent 2.3px) 13px 13px / 26px 26px,
+      linear-gradient(165deg, #ff62aa 0%, #e23a93 45%, #9b2fa8 100%);
+  }
+  /* the ribbon down the middle of a side, then the side's shade on top */
+  #gift .paper::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+    width: calc(var(--s) * .15); margin-left: calc(var(--s) * -.075);
+    background: linear-gradient(90deg, #1aa99b, #9dfff0 42%, #6ff7e4 58%, #1aa99b);
+    box-shadow: 0 0 14px rgba(95, 245, 224, .7), inset 2px 0 0 rgba(255, 209, 102, .85), inset -2px 0 0 rgba(255, 209, 102, .85);
+    transform-origin: 50% 0; transition: transform .2s ease-in;
+  }
+  #gift .paper::after { content: ""; position: absolute; inset: 0; background: rgba(30, 0, 45, var(--shade, 0)); }
+  #gift.snap .wall .paper::before { transform: scaleY(0); }
+  #gift .floor {
+    position: absolute; width: var(--s); height: var(--s); left: calc(var(--s) / -2); top: calc(var(--s) / -2);
+    transform: rotateX(90deg) translateZ(calc(var(--h) / -2));
+    background: radial-gradient(circle, #fffdf0 0%, #ffe3a3 30%, #ff9cce 75%, #ff6fb5 100%);
+  }
+  #gift .tag {
+    position: absolute; left: 57%; top: 38%; padding: .35em .7em .4em 1.15em; white-space: nowrap;
+    background: #fff6e8; color: #6a1f4a; border-radius: 3px 9px 9px 3px;
+    font: 600 calc(var(--s) * .066)/1.22 "Bradley Hand", "Segoe Print", "Snell Roundhand", cursive;
+    transform: rotate(9deg); transform-origin: 0 50%; box-shadow: 0 3px 8px rgba(0, 0, 0, .3);
+  }
+  #gift .tag::before {
+    content: ""; position: absolute; left: .4em; top: 50%; width: .38em; height: .38em; margin-top: -.19em;
+    border-radius: 50%; background: #1aa99b;
+  }
+  #gift .lid {
+    position: absolute; left: 0; top: 0; transform-style: preserve-3d;
+    transform: translateY(calc(var(--lh) / 2 - var(--h) / 2 - 3px));
+  }
+  #gift .lf { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  #gift .lf.side {
+    width: var(--ls); height: var(--lh); left: calc(var(--ls) / -2); top: calc(var(--lh) / -2);
+    transform: rotateY(var(--ry)) translateZ(calc(var(--ls) / 2));
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(60, 0, 60, .25);
+  }
+  #gift .lf.top, #gift .lf.under { width: var(--ls); height: var(--ls); left: calc(var(--ls) / -2); top: calc(var(--ls) / -2); }
+  #gift .lf.top { transform: rotateX(90deg) translateZ(calc(var(--lh) / 2)); }
+  #gift .lf.top::after { /* the second ribbon on the lid, across the first */
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: calc(var(--s) * .15); margin-top: calc(var(--s) * -.075);
+    background: linear-gradient(0deg, #1aa99b, #9dfff0 42%, #6ff7e4 58%, #1aa99b);
+    box-shadow: 0 0 14px rgba(95, 245, 224, .7), inset 0 2px 0 rgba(255, 209, 102, .85), inset 0 -2px 0 rgba(255, 209, 102, .85);
+  }
+  #gift .lf.under { transform: rotateX(-90deg) translateZ(calc(var(--lh) / 2)); background: #6b1f5e; }
+  /* The bow always faces you: it undoes the box's turn, and sits a little toward you so the lid never hides it. */
+  #gift .bow {
+    position: absolute; width: calc(var(--s) * .78); height: calc(var(--s) * .5);
+    left: calc(var(--s) * -.39); top: calc(var(--s) * -.42);
+    transform-origin: 50% 84%;
+    transform: translateY(calc(var(--lh) / -2)) rotateY(32deg) rotateX(22deg) translateZ(calc(var(--s) * .62)) translateY(calc(var(--s) * .03));
+    filter: drop-shadow(0 0 8px rgba(95, 245, 224, .75));
+  }
+  #gift .bow svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  #gift .hit {
+    position: absolute; left: calc(var(--s) * -1); top: calc(var(--s) * -1.15); width: calc(var(--s) * 2); height: calc(var(--s) * 2);
+    border: 0; border-radius: 40%; background: none; cursor: pointer; color: transparent; -webkit-tap-highlight-color: transparent;
+  }
+  #gift .hit:focus-visible { outline: 2px solid rgba(157, 255, 240, .9); outline-offset: 6px; }
+
+  /* Bursts when it opens: a flash, light rays and a ring of light, all placed by the script on the top of the box. */
+  #gift .flash, #gift .rays, #gift .wave { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; }
+  #gift .flash {
+    width: 260vmax; height: 260vmax; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 255, 245, 1) 0%, rgba(255, 220, 240, .7) 12%, transparent 45%);
+  }
+  #gift .rays {
+    width: 170vmax; height: 170vmax;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 236, 190, 0) 0deg 7deg, rgba(255, 236, 190, .42) 7deg 10deg, rgba(160, 255, 240, 0) 10deg 17deg, rgba(160, 255, 240, .3) 17deg 19deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .6) 18%, transparent 52%);
+    mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .6) 18%, transparent 52%);
+  }
+  #gift .wave {
+    width: 120px; height: 120px; border-radius: 50%; border: 3px solid rgba(157, 255, 240, .95);
+    box-shadow: 0 0 24px rgba(95, 245, 224, .9), inset 0 0 24px rgba(255, 79, 154, .6);
+  }
+
+  .gift-fly { position: fixed; z-index: 35; margin: 0; border-radius: 8px; object-fit: cover; pointer-events: none; will-change: transform; }
+  .gift-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #gift .sky::before, #gift .grid, #gift .hint { animation: none; }
+  }
+</style>
+
+<div id="gift" role="dialog" aria-label="A present for Yana">
+  <div class="sky"></div>
+  <div class="grid"></div>
+  <p class="hello"><small>Merry Christmas</small>Yana</p>
+  <div class="scene">
+    <div class="halo"></div>
+    <div class="glow"></div>
+    <div class="shadow"></div>
+    <svg class="ring" viewBox="0 0 250 87" aria-hidden="true">
+      <defs><linearGradient id="gift-ring-color" x1="0" x2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#5ff5e0"/></linearGradient></defs>
+      <path class="track" pathLength="100" d="M125 84 A122 40 0 0 1 125 4 A122 40 0 0 1 125 84"/>
+      <path class="bar" pathLength="100" d="M125 84 A122 40 0 0 1 125 4 A122 40 0 0 1 125 84"/>
+    </svg>
+    <div class="rig">
+      <div class="box">
+        <div class="floor"></div>
+        <div class="wall" data-ry="0" style="--ry: 0deg"><div class="face paper" style="--shade: .04"><span class="tag">To Yana<br>From Will</span></div><div class="face in"></div></div>
+        <div class="wall" data-ry="90" style="--ry: 90deg"><div class="face paper" style="--shade: .3"></div><div class="face in"></div></div>
+        <div class="wall" data-ry="-90" style="--ry: -90deg"><div class="face paper" style="--shade: .2"></div><div class="face in"></div></div>
+        <div class="wall" data-ry="180" style="--ry: 180deg"><div class="face paper" style="--shade: .38"></div><div class="face in"></div></div>
+        <div class="lid">
+          <div class="lf top paper"></div>
+          <div class="lf under"></div>
+          <div class="lf side paper" style="--ry: 0deg; --shade: .04"></div>
+          <div class="lf side paper" style="--ry: 90deg; --shade: .3"></div>
+          <div class="lf side paper" style="--ry: -90deg; --shade: .2"></div>
+          <div class="lf side paper" style="--ry: 180deg; --shade: .38"></div>
+          <div class="bow">
+            <svg viewBox="0 0 200 128" aria-hidden="true">
+              <defs>
+                <linearGradient id="gift-bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8fff5"/><stop offset=".55" stop-color="#5ff5e0"/><stop offset="1" stop-color="#16a596"/></linearGradient>
+                <linearGradient id="gift-bow-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f8f84"/><stop offset="1" stop-color="#0a6c64"/></linearGradient>
+              </defs>
+              <g stroke="#ffd166" stroke-width="2" stroke-linejoin="round">
+                <path d="M96 84 L68 126 L80 120 L88 128 L104 86 Z" fill="url(#gift-bow)"/>
+                <path d="M104 84 L132 126 L120 120 L112 128 L96 86 Z" fill="url(#gift-bow)"/>
+                <path d="M100 78 C 70 18, 8 6, 18 54 C 26 92, 76 92, 100 78 Z" fill="url(#gift-bow)"/>
+                <path d="M100 78 C 130 18, 192 6, 182 54 C 174 92, 124 92, 100 78 Z" fill="url(#gift-bow)"/>
+                <path d="M94 76 C 70 36, 34 30, 38 56 C 42 76, 74 80, 94 76 Z" fill="url(#gift-bow-in)" stroke="none" opacity=".75"/>
+                <path d="M106 76 C 130 36, 166 30, 162 56 C 158 76, 126 80, 106 76 Z" fill="url(#gift-bow-in)" stroke="none" opacity=".75"/>
+                <ellipse cx="100" cy="79" rx="15" ry="13" fill="url(#gift-bow)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="hit" type="button" aria-label="Press and hold to open your present">Open</button>
+  </div>
+  <div class="flash"></div>
+  <div class="rays"></div>
+  <div class="wave"></div>
+  <p class="hint" aria-live="polite">Press and hold the present</p>
+</div>
+
+<script>
+document.body.classList.add("gift", "gift-wait", "gift-hide-cover");
+document.addEventListener("DOMContentLoaded", () => {
+  const stage = document.getElementById("gift");
+  const body = document.body, audio = document.getElementById("audio"), cover = document.querySelector(".cover");
+  const $ = s => stage.querySelector(s);
+  const rig = $(".rig"), lid = $(".lid"), bow = $(".bow"), lidTop = $(".lf.top"), lidFront = $(".lf.side");
+  const walls = [...stage.querySelectorAll(".wall")];
+  const bar = $(".ring .bar"), glow = $(".glow"), hint = $(".hint"), hit = $(".hit");
+  const flash = $(".flash"), rays = $(".rays"), wave = $(".wave");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HOLD_MS = 1700; // how long she holds before it opens
+  const t0 = performance.now();
+  let D = {}, p = 0, press = 0, holding = false, holdStart = 0, opened = false, allowed = false, playOnRelease = false;
+  let last = performance.now(), seam = null, buzzed = 0;
+  audio.preload = "auto"; // start loading the whole song while she holds, so it starts the moment the box opens
+
+  function size() {
+    const s = Math.round(Math.min(innerWidth * .5, innerHeight * .3, 250));
+    D = { s, h: Math.round(s * .74), ls: Math.round(s * 1.08), lh: Math.round(s * .23) };
+    for (const k in D) stage.style.setProperty(`--${k}`, `${D[k]}px`);
+    D.lidY = D.lh / 2 - D.h / 2 - 3;
+  }
+  size();
+  addEventListener("resize", size);
+  console.log("[gift] ready", { box: D.s, reduce, sinceLoad: Math.round(performance.now() - t0) });
+
+  // ---------- confetti, hearts and sparkles, drawn on one canvas over everything ----------
+  const fx = (() => {
+    const c = document.createElement("canvas");
+    c.className = "gift-fx";
+    body.appendChild(c);
+    const g = c.getContext("2d");
+    const COLORS = ["#ff4f9a", "#ff8a3d", "#ffd166", "#5ff5e0", "#9b7bff", "#ffffff", "#ff7cc0"];
+    const HEARTS = ["#ff4f9a", "#ff2f6d", "#ff8fc4", "#5ff5e0"];
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    let W = 0, H = 0, parts = [], rainUntil = 0, running = false, lastT = 0;
+    function fit() {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = innerWidth; H = innerHeight;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    fit();
+    addEventListener("resize", fit);
+    function add(q) {
+      parts.push(Object.assign({ age: 0, rot: rnd(0, 6.28), vr: rnd(-.2, .2), flip: rnd(0, 6.28), vf: rnd(.08, .28), seed: rnd(0, 99), life: 1e9 }, q));
+      if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(tick); }
+    }
+    const confetti = (x, y, vx, vy, k, o) => add(Object.assign({ kind: "c", x, y, vx, vy, w: rnd(6, 11) * k, h: rnd(3.5, 6) * k, color: pick(COLORS), grav: .25, drag: .965 }, o));
+    const heart = (x, y, vx, vy, k) => add({ kind: "h", x, y, vx, vy, size: rnd(13, 26) * k, color: pick(HEARTS), grav: .1, drag: .97, vr: rnd(-.04, .04), rot: rnd(-.4, .4) });
+    const sparkle = (x, y, vx, vy, life, grav = .05) => add({ kind: "s", x, y, vx, vy, size: rnd(1.6, 3.4), life, grav, drag: .95, color: pick(["#fff7d6", "#ffffff", "#bffff6", "#ffd1ea"]) });
+    function burst(x, y) {
+      const k = Math.max(.8, Math.min(1.5, Math.min(W, H) / 700));
+      for (let i = 0; i < 180; i++) { const a = -Math.PI / 2 + rnd(-1.3, 1.3), s = rnd(7, 21) * k; confetti(x, y, Math.cos(a) * s, Math.sin(a) * s, k); }
+      for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + rnd(-1.1, 1.1), s = rnd(8, 16) * k; confetti(x, y, Math.cos(a) * s, Math.sin(a) * s, k, { w: rnd(22, 34) * k, h: 3.5 * k, color: pick(["#5ff5e0", "#9dfff0", "#1aa99b"]) }); } // bits of ribbon
+      for (let i = 0; i < 26; i++) { const a = -Math.PI / 2 + rnd(-.95, .95), s = rnd(6, 13) * k; heart(x, y, Math.cos(a) * s, Math.sin(a) * s, k); }
+      for (let i = 0; i < 60; i++) { const a = rnd(0, 6.28), s = rnd(2, 12) * k; sparkle(x, y, Math.cos(a) * s, Math.sin(a) * s, rnd(500, 1200)); }
+      console.log("[gift] burst", { x: Math.round(x), y: Math.round(y), parts: parts.length });
+    }
+    function rain(ms) {
+      rainUntil = performance.now() + ms;
+      if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(tick); }
+    }
+    function drawHeart(s) {
+      g.beginPath();
+      g.moveTo(0, s * .3);
+      g.bezierCurveTo(0, 0, -s * .5, 0, -s * .5, s * .3);
+      g.bezierCurveTo(-s * .5, s * .6, 0, s * .75, 0, s);
+      g.bezierCurveTo(0, s * .75, s * .5, s * .6, s * .5, s * .3);
+      g.bezierCurveTo(s * .5, 0, 0, 0, 0, s * .3);
+      g.fill();
+    }
+    function tick(now) {
+      const dt = Math.min(3, (now - lastT) / 16.67);
+      lastT = now;
+      if (now < rainUntil) for (let i = 0; i < 2; i++) if (Math.random() < .75) confetti(rnd(0, W), -16, rnd(-.8, .8), rnd(1, 2.5), 1, { grav: .05, drag: .98 });
+      g.clearRect(0, 0, W, H);
+      parts = parts.filter(q => {
+        q.age += dt * 16.67;
+        const d = Math.pow(q.drag, dt);
+        q.vx *= d; q.vy = q.vy * d + q.grav * dt;
+        if (q.kind !== "s") q.vx += Math.sin(q.age / 260 + q.seed) * .06 * dt; // a little flutter
+        q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt; q.flip += q.vf * dt;
+        if (q.y > H + 40 || q.x < -80 || q.x > W + 80 || q.age > q.life) return false;
+        g.save();
+        g.translate(q.x, q.y);
+        if (q.kind === "c") {
+          g.rotate(q.rot);
+          g.scale(1, Math.cos(q.flip)); // it turns over as it falls
+          g.fillStyle = q.color;
+          g.globalAlpha = .75 + .25 * Math.abs(Math.cos(q.flip));
+          g.fillRect(-q.w / 2, -q.h / 2, q.w, q.h);
+        } else if (q.kind === "h") {
+          g.rotate(q.rot + Math.sin(q.age / 300 + q.seed) * .25);
+          g.translate(0, -q.size / 2);
+          g.fillStyle = q.color;
+          drawHeart(q.size);
+        } else {
+          g.globalCompositeOperation = "lighter";
+          g.globalAlpha = Math.max(0, 1 - q.age / q.life) * (.6 + .4 * Math.sin(q.age / 40 + q.seed));
+          g.fillStyle = q.color;
+          const s = q.size;
+          g.fillRect(-s * 2.2, -s * .3, s * 4.4, s * .6);
+          g.fillRect(-s * .3, -s * 2.2, s * .6, s * 4.4);
+          g.beginPath(); g.arc(0, 0, s * .7, 0, 6.28); g.fill();
+        }
+        g.restore();
+        return true;
+      });
+      if (parts.length || now < rainUntil) requestAnimationFrame(tick);
+      else { running = false; g.clearRect(0, 0, W, H); console.log("[gift] confetti done", { sinceLoad: Math.round(now - t0) }); }
+    }
+    return { burst, rain, sparkle, rnd };
+  })();
+
+  // ---------- the song: phones play sound only from a tap, so the press itself unlocks it ----------
+  function unlock(why) {
+    if (allowed || opened) return;
+    const pr = audio.play();
+    audio.pause();
+    if (pr) pr.then(() => { allowed = true; console.log("[gift] sound unlock", { why, allowed }); }, err => {
+      if (err.name !== "NotAllowedError") allowed = true; // AbortError: it was allowed, our pause stopped it
+      console.log("[gift] sound unlock", { why, allowed, result: err.name });
+    });
+  }
+  function playSong(why) {
+    audio.currentTime = 0;
+    audio.play().then(() => {
+      playOnRelease = false;
+      console.log("[gift] song started", { why, sinceLoad: Math.round(performance.now() - t0) });
+    }, err => {
+      if (err.name === "NotAllowedError") { playOnRelease = true; console.log("[gift] song waits for the finger to lift", { why }); }
+      else console.error("[gift] song did not start", { why, error: err.name, message: err.message });
+    });
+  }
+  const releasePlay = e => { if (playOnRelease) { playOnRelease = false; playSong(e.type); } };
+  for (const t of ["pointerup", "touchend", "click", "keyup"]) addEventListener(t, releasePlay, true);
+
+  // ---------- holding ----------
+  function start(why) {
+    if (opened || holding) return;
+    holding = true;
+    holdStart = performance.now();
+    stage.classList.add("holding");
+    const r = lidFront.getBoundingClientRect();
+    seam = { x: r.left + r.width / 2, y: r.bottom, w: r.width };
+    unlock(why);
+    console.log("[gift] hold start", { why, from: +p.toFixed(2) });
+  }
+  function end(why) {
+    if (!holding || opened) return;
+    holding = false;
+    stage.classList.remove("holding");
+    unlock(why); // lifting a finger always counts as a tap, so a second try can play sound
+    console.log("[gift] hold released early", { why, progress: +p.toFixed(2), heldMs: Math.round(performance.now() - holdStart) });
+  }
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    try { stage.setPointerCapture(e.pointerId); } catch {}
+    start(`pointer ${e.pointerType}`);
+  });
+  stage.addEventListener("pointerup", () => end("pointerup"));
+  stage.addEventListener("pointercancel", () => end("pointercancel"));
+  stage.addEventListener("contextmenu", e => e.preventDefault());
+  hit.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); start("key"); } });
+  hit.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") end("keyup"); });
+  hit.addEventListener("blur", () => end("blur"));
+
+  function draw(now) {
+    const t = now / 1000, e = Math.pow(p, 1.6);
+    let dx = 0, dy = 0, rz = 0;
+    if (!reduce) {
+      dy = Math.sin(t * 1.7) * 4 * (1 - press); // floats while it waits
+      const w = ((now - t0) % 3400) / 3400;
+      if (!holding && p === 0 && w < .15) rz = Math.sin(w / .15 * Math.PI * 4) * 4 * (1 - w / .15); // a wiggle every few seconds
+      rz += e * 5 * Math.sin(t * 38) + e * 2.2 * (Math.random() - .5);
+      dx = e * 7 * Math.sin(t * 47) + e * 2 * (Math.random() - .5);
+      dy -= Math.abs(Math.sin(t * 9)) * Math.pow(p, 3) * 12; // little hops near the end
+    }
+    const sx = 1 + .04 * press, sy = 1 - .06 * press + .03 * e;
+    rig.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) rotate(${rz.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+    lid.style.transform = `translateY(${(D.lidY - p * D.s * .08).toFixed(2)}px) rotateZ(${reduce ? 0 : (e * 3 * Math.sin(t * 31)).toFixed(2)}deg)`;
+    glow.style.opacity = (.18 + .82 * p).toFixed(3);
+    bar.style.strokeDashoffset = (100 * (1 - p)).toFixed(2);
+    const words = holding ? (p > .62 ? "Almost…" : "Keep holding") : (p > 0 ? "Hold a little longer" : "Press and hold the present");
+    if (hint.textContent !== words) hint.textContent = words;
+    const step = Math.floor(p * 4); // a small buzz at each quarter, on phones that can
+    if (holding && step > buzzed) { buzzed = step; navigator.vibrate?.(8 + step * 6); }
+    if (!holding && p === 0) buzzed = 0;
+    if (holding && seam && !reduce && Math.random() < p * .8) fx.sparkle(seam.x + fx.rnd(-.5, .5) * seam.w, seam.y - D.lh, fx.rnd(-.7, .7), fx.rnd(-3.5, -1), fx.rnd(500, 900), -.02);
+  }
+  function frame(now) {
+    const dt = Math.min(64, now - last);
+    last = now;
+    p = holding ? Math.min(1, p + dt / HOLD_MS) : Math.max(0, p - dt / (HOLD_MS * .45));
+    press += ((holding ? 1 : 0) - press) * Math.min(1, dt / 90);
+    draw(now);
+    if (p >= 1) return open();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- opening ----------
+  function open() {
+    opened = true;
+    holding = false;
+    const heldMs = Math.round(performance.now() - holdStart);
+    console.log("[gift] open", { heldMs, sinceLoad: Math.round(performance.now() - t0) });
+    stage.classList.remove("holding");
+    stage.classList.add("opening");
+    hint.textContent = "";
+    playSong("open");
+    navigator.vibrate?.([30, 40, 90]);
+    if (reduce) {
+      stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).finished.then(() => {
+        stage.remove();
+        body.classList.remove("gift-wait", "gift-hide-cover");
+        console.log("[gift] done, calm version", { sinceLoad: Math.round(performance.now() - t0) });
+      });
+      return;
+    }
+    const s = D.s;
+    const top = lidTop.getBoundingClientRect();
+    const ox = top.left + top.width / 2, oy = top.top + top.height / 2; // the burst starts on top of the box
+    for (const el of [flash, rays, wave]) { el.style.left = `${ox}px`; el.style.top = `${oy}px`; }
+
+    // 1. the box pops, a flash, the ribbon snaps and the bow flies off
+    rig.animate([
+      { transform: rig.style.transform },
+      { transform: "translate(0px, 0px) rotate(0deg) scale(1.14, .88)", offset: .35 },
+      { transform: "translate(0px, 0px) rotate(0deg) scale(.95, 1.07)", offset: .7 },
+      { transform: "translate(0px, 0px) rotate(0deg) scale(1, 1)" },
+    ], { duration: 380, easing: "ease-out", fill: "forwards" });
+    flash.animate([{ opacity: 0 }, { opacity: .95, offset: .2 }, { opacity: 0 }], { duration: 700, easing: "ease-out" });
+    stage.classList.add("snap");
+    const bowBase = getComputedStyle(bow).transform;
+    bow.animate([
+      { transform: `${bowBase} translateY(0px) rotateZ(0deg) scale(1)`, opacity: 1 },
+      { transform: `${bowBase} translateY(${-s * 1.7}px) rotateZ(300deg) scale(.5)`, opacity: 0 },
+    ], { duration: 750, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "forwards" });
+
+    // 2. the lid flies up and away, tumbling
+    lid.animate([
+      { transform: `translate3d(0px, ${D.lidY}px, 0px) rotateX(0deg) rotateZ(0deg)` },
+      { transform: `translate3d(${s * .6}px, ${-innerHeight * 1.15}px, ${s * .9}px) rotateX(-220deg) rotateZ(55deg)` },
+    ], { duration: 1150, delay: 100, easing: "cubic-bezier(.2, .75, .35, 1)", fill: "forwards" });
+
+    // 3. the four sides fall open, with a small bounce
+    walls.forEach((w, i) => {
+      const ry = Number(w.dataset.ry);
+      const T = a => `rotateY(${ry}deg) translateZ(${s / 2}px) rotateX(${a}deg)`;
+      w.animate([
+        { transform: T(0), easing: "cubic-bezier(.55, 0, .9, .6)" },
+        { transform: T(-97), offset: .6, easing: "ease-out" },
+        { transform: T(-80), offset: .8, easing: "ease-in" },
+        { transform: T(-90) },
+      ], { duration: 780, delay: 190 + i * 55, fill: "forwards" });
+    });
+
+    // 4. light rays, a ring of light, and the confetti
+    rays.animate([
+      { opacity: 0, transform: "translate(-50%, -50%) scale(.15) rotate(0deg)" },
+      { opacity: 1, transform: "translate(-50%, -50%) scale(.7) rotate(14deg)", offset: .25 },
+      { opacity: 0, transform: "translate(-50%, -50%) scale(1.3) rotate(55deg)" },
+    ], { duration: 2400, delay: 180, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "forwards" });
+    wave.animate([
+      { opacity: 1, transform: "translate(-50%, -50%) scale(.2)" },
+      { opacity: 0, transform: "translate(-50%, -50%) scale(9)" },
+    ], { duration: 900, delay: 200, easing: "cubic-bezier(.1, .7, .3, 1)", fill: "forwards" });
+    glow.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 1, transform: "scale(1.6)", offset: .3 }, { opacity: 0, transform: "scale(2.2)" }], { duration: 1600, delay: 150, fill: "forwards" });
+    setTimeout(() => fx.burst(ox, oy), 220);
+
+    // 5. the cover rises out of the box, spins once, hovers, then flies into its place on the page
+    const r = cover.getBoundingClientRect();
+    const fly = cover.cloneNode();
+    fly.className = "gift-fly";
+    fly.alt = "";
+    Object.assign(fly.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    body.appendChild(fly);
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const mid = Math.min(innerWidth * .74, innerHeight * .46), k = mid / r.width;
+    const mx = innerWidth / 2, my = Math.max(mid / 2 + 20, Math.min(oy - mid * .45, innerHeight / 2));
+    const at = (x, y, sc, spin, tilt) => `perspective(1000px) translate(${(x - cx).toFixed(1)}px, ${(y - cy).toFixed(1)}px) scale(${sc.toFixed(3)}) rotateY(${spin}deg) rotate(${tilt}deg)`;
+    const shine = "0 0 60px 12px rgba(255, 79, 154, .6), 0 0 140px 40px rgba(95, 245, 224, .35)";
+    const rest = "0 30px 80px 0 rgba(0, 0, 0, .65), 0 0 120px 0 rgba(160, 40, 50, .18)";
+    const flight = fly.animate([
+      { transform: at(ox, oy + s * .25, .05, 0, -12), opacity: 0, boxShadow: shine, easing: "cubic-bezier(.15, .9, .3, 1.08)" },
+      { opacity: 1, offset: .06 },
+      { transform: at(mx, my, k, 360, 0), boxShadow: shine, offset: .46, easing: "ease-in-out" },
+      { transform: at(mx, my - 10, k * 1.03, 360, 1.5), offset: .66, easing: "cubic-bezier(.6, 0, .2, 1)" },
+      { transform: at(cx, cy, 1, 360, 0), opacity: 1, boxShadow: rest },
+    ], { duration: 2400, delay: 260, fill: "forwards" });
+    console.log("[gift] cover flight", { from: `${Math.round(ox)},${Math.round(oy)}`, hover: `${Math.round(mx)},${Math.round(my)} at ${Math.round(mid)}px`, to: `${Math.round(cx)},${Math.round(cy)} at ${Math.round(r.width)}px` });
+
+    // 6. the present fades away and the page comes in under the cover
+    stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 1600, easing: "ease-in-out", fill: "forwards" });
+    setTimeout(() => body.classList.remove("gift-wait"), 2050);
+    flight.finished.then(() => {
+      body.classList.remove("gift-wait", "gift-hide-cover");
+      fly.remove();
+      stage.remove();
+      fx.rain(2800);
+      console.log("[gift] done", { sinceOpen: Math.round(performance.now() - holdStart - heldMs), sinceLoad: Math.round(performance.now() - t0) });
+    }, err => console.error("[gift] cover flight stopped", { error: String(err) }));
+  }
+});
+</script>
+
+<main>
+  <p class="eyebrow">A Christmas song for Yana</p>
+  <div class="art"><img class="cover" src="cover.jpg?v=26157210" alt="Album cover: Will eats lunch at a New York diner at sunset and waves at his phone. Across a glowing line, Yana lies in bed in Moscow at night with her cat and blows him a goodnight kiss."></div>
+  <h1>Doof-US!</h1>
+
+  <footer>
+    <p class="note">Merry Christmas, my favorite doofus. From Will</p>
+    <p class="links"><a href="song.m4a?v=cdd42f97" download="Doof-US!.m4a">Download the song</a></p>
+  </footer>
+</main>
+
+<div class="player" id="player">
+  <div class="player-inner">
+    <button class="play" id="play" aria-label="Play">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <span class="time" id="cur">0:00</span>
+    <input class="seek" id="seek" type="range" min="0" max="176.9" step="0.1" value="0" aria-label="Song position">
+    <span class="time" id="dur">2:56</span>
+  </div>
+</div>
+
+<audio id="audio" src="song.m4a?v=cdd42f97" preload="metadata"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const player = document.getElementById("player");
+const playBtn = document.getElementById("play");
+const seek = document.getElementById("seek");
+const cur = document.getElementById("cur");
+const dur = document.getElementById("dur");
+
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+console.log("[song] page load", { person: "yana" });
+
+function sync() {
+  const now = audio.currentTime;
+  cur.textContent = fmt(now);
+  if (!seek.matches(":active")) seek.value = now;
+  seek.style.setProperty("--p", `${(now / (audio.duration || 176.9)) * 100}%`);
+}
+
+playBtn.addEventListener("click", () => (audio.paused ? audio.play() : audio.pause()));
+seek.addEventListener("input", () => { audio.currentTime = Number(seek.value); });
+seek.addEventListener("change", () => console.log("[song] seek bar", { to: Number(seek.value).toFixed(1) }));
+addEventListener("keydown", e => {
+  if (e.code === "Space" && e.target === document.body) { e.preventDefault(); playBtn.click(); }
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  seek.max = audio.duration;
+  dur.textContent = fmt(audio.duration);
+  console.log("[song] audio ready", { duration: audio.duration.toFixed(1) });
+});
+audio.addEventListener("play", () => {
+  player.classList.add("playing"); playBtn.setAttribute("aria-label", "Pause");
+  console.log("[song] play", { at: audio.currentTime.toFixed(1) });
+});
+audio.addEventListener("pause", () => {
+  player.classList.remove("playing"); playBtn.setAttribute("aria-label", "Play");
+  console.log("[song] pause", { at: audio.currentTime.toFixed(1) });
+});
+audio.addEventListener("ended", () => console.log("[song] ended"));
+audio.addEventListener("timeupdate", sync);
+audio.addEventListener("seeked", sync);
+audio.addEventListener("error", () => console.error("[song] audio error", audio.error && { code: audio.error.code, message: audio.error.message }));
+
+// Lock screen and headphone controls on phones.
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: "Doof-US!",
+    artist: "For Yana, from Will",
+    artwork: [{ src: "cover.jpg?v=26157210", sizes: "1400x1400", type: "image/jpeg" }],
+  });
+  console.log("[song] media session set");
+}
+</script>
+</body>
+</html>
